@@ -54,3 +54,6 @@ SELECT `entry` - 602120 + @SlowItemFirst, 15, 5, -1, REPLACE(`name`, 'Borrowed '
     `spellid_1` - 95330 + @SlowSpellFirst, 0, 0, -1, 1,
     'Slower than a trained mount, but faster than walking. No riding skill needed.', -1, 0
 FROM `item_template` WHERE `entry` BETWEEN 602120 AND 602129;
+
+-- Quest log header: Special (QuestSort -284) instead of 0 ("Missing header!")
+UPDATE `quest_template` SET `QuestSortID` = -284 WHERE `ID` = @SlowQuest;

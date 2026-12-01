@@ -221,3 +221,6 @@ UNION ALL SELECT @SpellBloodElf, @ZoneBloodElfA, @QuestBloodElf, 10, 0, 11, 0 FR
 UNION ALL SELECT @SpellBloodElf, @ZoneBloodElfB, @QuestBloodElf, 10, 0, 11, 0 FROM DUAL WHERE @ZoneBloodElfB <> 0
 UNION ALL SELECT @SpellDraenei, @ZoneDraeneiA, @QuestDraenei, 10, 0, 11, 0 FROM DUAL WHERE @ZoneDraeneiA <> 0
 UNION ALL SELECT @SpellDraenei, @ZoneDraeneiB, @QuestDraenei, 10, 0, 11, 0 FROM DUAL WHERE @ZoneDraeneiB <> 0;
+
+-- Quest log header: Special (QuestSort -284) instead of 0 ("Missing header!")
+UPDATE `quest_template` SET `QuestSortID` = -284 WHERE `ID` BETWEEN @QuestFirst AND @QuestFirst+9;
